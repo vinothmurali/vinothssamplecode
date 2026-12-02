@@ -1,0 +1,105 @@
+{
+  "urnissettledapphdr": {
+    "urnisostdiso20022techxsdhead00100103fr": {
+      "urnisostdiso20022techxsdhead00100103bicfi": "SETTLEUS3X",
+      "urnisostdiso20022techxsdhead00100103othr": {
+        "urnisostdiso20022techxsdhead00100103id": "MEMBER001",
+        "urnisostdiso20022techxsdhead00100103issr": "ISSD"
+      }
+    },
+    "urnisostdiso20022techxsdhead00100103to": {
+      "urnisostdiso20022techxsdhead00100103bicfi": "ISSDINTL07X",
+      "urnisostdiso20022techxsdhead00100103othr": {
+        "urnisostdiso20022techxsdhead00100103id": "issettledmain",
+        "urnisostdiso20022techxsdhead00100103issr": "ISSD"
+      }
+    },
+    "urnisostdiso20022techxsdhead00100103bizmsgidr": "BIZMSG-2025-001",
+    "urnisostdiso20022techxsdhead00100103msgdefidr": "pacs.008.001.09",
+    "urnisostdiso20022techxsdhead00100103credt": "2025-01-15"
+  },
+  "urnissettledfitoficstmrcdttrf": {
+    "urnisostdiso20022techxsdpacs00800109grphdr": {
+      "urnisostdiso20022techxsdpacs00800109msgid": "MSGID-7845213960",
+      "urnisostdiso20022techxsdpacs00800109credttm": "2025-01-15T09:30:00",
+      "urnisostdiso20022techxsdpacs00800109nboftxs": 1,
+      "urnisostdiso20022techxsdpacs00800109sttlminf": {
+        "urnisostdiso20022techxsdpacs00800109sttlmmtd": "FLTS",
+        "urnisostdiso20022techxsdpacs00800109sttlmacct": {
+          "urnisostdiso20022techxsdpacs00800109id": "MEMBER001",
+          "urnisostdiso20022techxsdpacs00800109nm": 1234567890
+        }
+      },
+      "urnisostdiso20022techxsdpacs00800109pmttpinf": "ISOORG",
+      "urnisostdiso20022techxsdpacs00800109instgagt": {
+        "urnisostdiso20022techxsdpacs00800109bicfi": "SETTLEUS3X",
+        "urnisostdiso20022techxsdpacs00800109othr": "MEMBER001"
+      },
+      "urnisostdiso20022techxsdpacs00800109instdagt": {
+        "urnisostdiso20022techxsdpacs00800109bicfi": "SETTLEUS3X",
+        "urnisostdiso20022techxsdpacs00800109othr": "MEMBER001"
+      }
+    },
+    "urnisostdiso20022techxsdpacs00800109cdttrftxinf": {
+      "urnisostdiso20022techxsdpacs00800109pmtid": {
+        "urnisostdiso20022techxsdpacs00800109instrid": "INSTR-5567891",
+        "urnisostdiso20022techxsdpacs00800109endtoendid": "E2EID-99887766",
+        "urnisostdiso20022techxsdpacs00800109txid": "TXID-44556633"
+      },
+      "urnisostdiso20022techxsdpacs00800109intrbksttlmamt": {
+        "Ccy": "USD",
+        "value": "1,000.00"
+      },
+      "urnisostdiso20022techxsdpacs00800109intrbksttlmdt": "2025-01-16",
+      "urnisostdiso20022techxsdpacs00800109instdamt": {
+        "Ccy": "EUR",
+        "value": 900.0
+      },
+      "urnisostdiso20022techxsdpacs00800109xchgrate": 1.1111,
+      "urnisostdiso20022techxsdpacs00800109chrgbr": "SHAR",
+      "urnisostdiso20022techxsdpacs00800109chrgsinf": {
+        "urnisostdiso20022techxsdpacs00800109amt": {
+          "Ccy": "USD",
+          "value": 10.0
+        },
+        "urnisostdiso20022techxsdpacs00800109agt": {
+          "urnisostdiso20022techxsdpacs00800109bicfi": "SETTLEUS3X",
+          "urnisostdiso20022techxsdpacs00800109othr": "MEMBER001"
+        }
+      },
+      "urnisostdiso20022techxsdpacs00800109dbtr": {
+        "urnisostdiso20022techxsdpacs00800109nm": "John A. Smith",
+        "urnisostdiso20022techxsdpacs00800109pstladr": {
+          "urnisostdiso20022techxsdpacs00800109strtnm": "Market",
+          "urnisostdiso20022techxsdpacs00800109bldgnb": 45,
+          "urnisostdiso20022techxsdpacs00800109pstcd": 10001,
+          "urnisostdiso20022techxsdpacs00800109twnnm": "New York",
+          "urnisostdiso20022techxsdpacs00800109ctry": "United States"
+        }
+      },
+      "urnisostdiso20022techxsdpacs00800109dbtragt": {
+        "urnisostdiso20022techxsdpacs00800109bicfi": "SETTLEUS3X",
+        "urnisostdiso20022techxsdpacs00800109othr": "MEMBER001"
+      },
+      "urnisostdiso20022techxsdpacs00800109cdtragt": {
+        "urnisostdiso20022techxsdpacs00800109bicfi": "SETTLEUS3X",
+        "urnisostdiso20022techxsdpacs00800109othr": "MEMBER001"
+      },
+      "urnisostdiso20022techxsdpacs00800109cdtr": {
+        "urnisostdiso20022techxsdpacs00800109nm": "Jane M. Doe",
+        "urnisostdiso20022techxsdpacs00800109pstladr": {
+          "urnisostdiso20022techxsdpacs00800109strtnm": "Main",
+          "urnisostdiso20022techxsdpacs00800109bldgnb": 128,
+          "urnisostdiso20022techxsdpacs00800109pstcd": 90001,
+          "urnisostdiso20022techxsdpacs00800109twnnm": "Los Angeles",
+          "urnisostdiso20022techxsdpacs00800109ctry": "United States",
+          "urnisostdiso20022techxsdpacs00800109adrline": "128 Main Street, Los Angeles, CA 90001"
+        }
+      },
+      "urnisostdiso20022techxsdpacs00800109splmtrydata": {
+        "urnisostdiso20022techxsdpacs00800109plcandnm": "charge response identification",
+        "urnisostdiso20022techxsdpacs00800109envlp": "9a8b7c6d-5e4f-3g2h-1i0j-k9l8m7n6o5p4"
+      }
+    }
+  }
+}
