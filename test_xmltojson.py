@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -52,6 +53,39 @@ class TestXmlToJson(unittest.TestCase):
         # attributes are preserved alongside the child keys.
         result = xmltojson.convert_xml_to_json('<root id="7"><a>1</a><b>2</b></root>')
         self.assertEqual(result, {"id": "7", "a": 1, "b": 2})
+
+    def test_float_and_string_coercion(self):
+        xml = "<root><ratio>1.25</ratio><label>001</label><plain>hello</plain></root>"
+        self.assertEqual(
+            xmltojson.convert_xml_to_json(xml),
+            {"ratio": 1.25, "label": 1, "plain": "hello"},
+        )
+
+    def test_clean_name_removes_namespace_and_punctuation(self):
+        self.assertEqual(xmltojson._clean_name("{urn:test}Payment-Id"), "paymentid")
+
+    def test_empty_element_returns_attributes_or_empty_object(self):
+        self.assertEqual(xmltojson.convert_xml_to_json('<root id="3"/>'), {"id": "3"})
+        self.assertEqual(xmltojson.convert_xml_to_json("<root/>"), {})
+
+    def test_malformed_xml_raises_parse_error(self):
+        with self.assertRaises(xmltojson.ET.ParseError):
+            xmltojson.convert_xml_to_json("<root><id>1</root>")
+
+
+class TestOutputHelpers(unittest.TestCase):
+    def test_derive_output_name_drops_xml_extension(self):
+        self.assertEqual(xmltojson._derive_output_name(r"C:\tmp\CAMT029.XML"), "CAMT029.json")
+
+    def test_derive_output_name_handles_empty_base(self):
+        self.assertEqual(xmltojson._derive_output_name(""), ".json")
+
+    def test_explicit_output_dir_creates_dated_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            output_path = xmltojson._resolve_output_dir("order.xml", d)
+            self.assertTrue(os.path.isdir(os.path.dirname(output_path)))
+            self.assertEqual(os.path.basename(output_path), "order.json")
+            self.assertTrue(os.path.dirname(output_path).startswith(os.path.abspath(d)))
 
 
 class TestCli(unittest.TestCase):
@@ -100,6 +134,23 @@ class TestCli(unittest.TestCase):
         # No args and no piped input -> argparse error, non-zero exit code.
         result = self._run([])
         self.assertNotEqual(result.returncode, 0)
+
+    def test_malformed_xml_returns_error(self):
+        result = self._run([], stdin="<root><id>1</root>")
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_output_dir_writes_dated_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            xml_path = os.path.join(d, "order.xml")
+            with open(xml_path, "w", encoding="utf-8") as fh:
+                fh.write("<order><id>1</id><name>book</name></order>")
+            result = self._run([xml_path, "--output-dir", d])
+            self.assertEqual(result.returncode, 0)
+            dated_dir = os.path.join(d, datetime.datetime.now().strftime("%Y-%m-%d"))
+            output_path = os.path.join(dated_dir, "order.json")
+            self.assertTrue(os.path.isfile(output_path))
+            with open(output_path, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh), {"id": 1, "name": "book"})
 
 
 if __name__ == "__main__":
