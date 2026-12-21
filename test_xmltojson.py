@@ -10,7 +10,7 @@ import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import xmltojson
+import src.xmltojson as xmltojson
 
 
 class TestXmlToJson(unittest.TestCase):
